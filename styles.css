@@ -142,6 +142,8 @@ nav button.on svg{filter:none}
 
 /* Длинные имена и мобильные поля */
 .row>*,.g2>*,.spec>*{min-width:0}
+.scr[data-screen="profile"]>.row{justify-content:flex-start;text-align:left}
+.scr[data-screen="profile"]>.row>.av{margin-left:0;flex-shrink:0}
 h1,h3,.face,.hint{overflow-wrap:anywhere}
 input,select{max-width:100%;min-width:0}
 [data-screen="book"] label{display:block;margin:12px 0 6px}
