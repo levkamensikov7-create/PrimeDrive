@@ -12,8 +12,9 @@ const dt = x => new Date(x).toLocaleDateString('ru-RU');
 
 /* ===== 2. CONFIG: сюда подставляются реальные данные ===== */
 const CONFIG = {
-  manager: 'Graffov73',            // ← username менеджера в Telegram
-  bot: 'GraffovFamalyBot',         // ← username бота (для реферальных ссылок)
+  manager: 'cashhprime',            // ← username менеджера в Telegram
+  bot: 'PrimeDrivespb_bot',         // ← username бота (для реферальных ссылок)
+  deposit: 10000,
   spinEveryDays: 7,
   rouletteMinLevel: 1,              // ← с какого уровня доступна рулетка (индекс в levels: 0 BRONZE, 1 SILVER ...). В день рождения — на любом уровне
   levels: [                         // ← пороги уровней, скидки, привилегии
@@ -33,15 +34,15 @@ const CONFIG = {
     { id: 'none', t: 'Попробуйте ещё раз', s: 'Пусто', w: 15, win: 0 }],
   classes: ['Premium', 'Sport', 'SUV', 'Business', 'Минивэн'],
   cars: [                           // ← автопарк. photos — галерея, frames — кадры для обзора (чем больше кадров по кругу, тем плавнее)
-    { id: 1, name: 'BMW i5 G60', cls: 'Business', hp: 340, acc: 6.1, seats: 5, drive: 'Задний', price: 10000, dep: 100000, // ← уточнить комплектацию и залог; цена от клиента
+    { id: 1, name: 'BMW i5 G60', cls: 'Business', hp: 340, acc: 6.1, seats: 5, drive: 'Задний', price: 12000, dep: 10000, // ← уточнить комплектацию и залог; цена от клиента
       desc: ['BMW i5 G60 — тот случай, когда статус не нужно доказывать громким выхлопом.',
         'Острые линии, дерзкий взгляд, мгновенная электрическая динамика и стиль, который невозможно спутать.',
         'Он не пытается понравиться всем. Он просто притягивает взгляды.',
         'BMW i5. Будущее выглядит именно так.',
         '🪙 PrimeDrive | Аренда автомобилей премиум-класса.',
-        'Доступен всего от 10 000 ₽ в сутки ⭐ Для бронирования свяжитесь с менеджером'],
+        'Доступен всего от 12 000 ₽ в сутки ⭐ Для бронирования свяжитесь с менеджером'],
       photos: [3, 4, 5, 1, 8, 2, 7, 6].map(n => `img/i5g60-${n}.jpg`), frames: [3, 5, 1, 8].map(n => `img/i5g60-${n}.jpg`), loop: false, busy: [] },
-    { id: 2, name: 'Cadillac Lyriq', cls: 'SUV', hp: 500, acc: 4.6, seats: 5, drive: 'Полный', price: 15000, dep: 100000, // ← мощность, привод и залог уточнить; цена и разгон от клиента
+    { id: 2, name: 'Cadillac Lyriq', cls: 'SUV', hp: 500, acc: 4.6, seats: 5, drive: 'Полный', price: 15000, dep: 10000, // ← мощность, привод и залог уточнить; цена и разгон от клиента
       tease: '🔥 Хочешь почувствовать, что такое настоящая роскошь на колёсах? 🔥',
       desc: ['Забудь про обычные авто — у нас в прокате Cadillac Lyriq: стиль, мощь и тишина электромотора, от которой мурашки по коже. Это не просто поездка — это заявление.',
         'Врывайся в город с характером — бронируй Lyriq и забери максимум драйва! 😎🚙',
@@ -49,19 +50,19 @@ const CONFIG = {
         '🥵 Разгон до 100 км/ч примерно за 4,6 секунды — и всё это почти беззвучно: эффект «вау» гарантирован, когда ты плавно, но стремительно уходишь со светофора.',
         '🫆 Готов покорять улицы Петербурга в стиле премиум‑электро? Пиши — подберём тариф! 🤩🏙'],
       photos: [1, 2, 3, 6, 4, 5].map(n => `img/lyriq-${n}.jpg`), frames: [1, 3, 2, 6].map(n => `img/lyriq-${n}.jpg`), loop: false, busy: [] },
-    { id: 3, name: 'BMW 5 G30', cls: 'Business', hp: 340, acc: 5.1, seats: 5, drive: 'Задний', price: 7500, dep: 100000, // ← мощность, разгон, привод и залог уточнить (мои заглушки); цена от клиента
+    { id: 3, name: 'BMW 5 G30', cls: 'Business', hp: 340, acc: 5.1, seats: 5, drive: 'Задний', price: 9500, dep: 10000, // ← мощность, разгон, привод и залог уточнить (мои заглушки); цена от клиента
       desc: ['BMW 5 серии G30 в глубоком чёрном цвете. Классика бизнес-класса, где динамика, комфорт и статус собраны в одном кузове.',
         '🚗 Рядная «шестёрка» и точное шасси: уверенный разгон, чёткий руль. Мягкая подвеска, тишина в салоне, кожа и климат-контроль для долгих маршрутов.',
         'Строгий чёрный кузов уместен везде: на встрече, на съёмке, у ресторана. Вместительный багажник и просторный второй ряд.',
         '🤩 Доступна сейчас, по городу и на межгород. В комплекте полный бак, ОСАГО и круглосуточная поддержка. Выдача за 10 минут.',
-        'Стаж от 1 года, возраст от 20 лет, залог по тарифу. Актуальную стоимость уточняйте у менеджера.'],
+        'Стаж от 1 года, возраст от 20 лет, залог 10 000 ₽. Актуальную стоимость уточняйте у менеджера.'],
       photos: [2, 3, 1, 4, 6, 5].map(n => `img/bmw5-${n}.jpg`), frames: [2, 3, 1].map(n => `img/bmw5-${n}.jpg`), loop: false, busy: [] },
-    { id: 4, name: 'BMW 5 Series G60', cls: 'Business', photos: ['img/bmw-g60.jpg'] },
-    { id: 5, name: 'BMW iX', cls: 'SUV', photos: ['img/bmw-ix.jpg'] },
-    { id: 6, name: 'BMW 5 Series F10', cls: 'Business', photos: ['img/bmw-f10.jpg'] },
-    { id: 7, name: 'Mercedes-Benz EQE', cls: 'Premium', photos: ['img/mercedes-eq.jpg'] },
-    { id: 8, name: 'Mercedes-Benz V-Class', cls: 'Минивэн', photos: ['img/mercedes-v.jpg'] },
-    { id: 9, name: 'Audi e-tron GT', cls: 'Sport', photos: ['img/audi-etron-gt.jpg'] },
+    { id: 4, inquiryOnly: true, price: 12000, name: 'BMW i5 G60 удлинённый', cls: 'Business', photos: ['img/bmw-g60.jpg'] },
+    { id: 5, inquiryOnly: true, price: 14000, name: 'BMW iX', cls: 'SUV', photos: ['img/bmw-ix.jpg'] },
+    { id: 6, inquiryOnly: true, price: 9500, name: 'BMW 5 Series F10', cls: 'Business', photos: ['img/bmw-f10.jpg'] },
+    { id: 7, inquiryOnly: true, price: 14000, name: 'Mercedes-Benz EQS AMG', cls: 'Premium', photos: ['img/mercedes-eq.jpg'] },
+    { id: 8, name: 'Mercedes-Benz Vito Maybach', cls: 'Минивэн', photos: ['img/mercedes-v.jpg'] },
+    { id: 9, inquiryOnly: true, price: 20000, name: 'Audi RS e-tron GT', cls: 'Sport', photos: ['img/audi-etron-gt.jpg'] },
     { id: 10, name: 'Maserati Levante', cls: 'SUV', photos: ['img/maserati-levante.jpg'] }],
   packages: [                       // ← пакеты услуг: состав и цены заменить на реальные
     { id: 'wedding', icon: 'heart', t: 'Свадьба', d: 'Машины с водителем и украшением для вашего торжества', disc: 1, date: 'Дата свадьбы',
@@ -80,7 +81,7 @@ const CONFIG = {
     rules: ['Правила Prime Drive Club', 'Здесь появятся правила клуба.'],
     privacy: ['Политика конфиденциальности', 'Здесь появится политика конфиденциальности.'],
     pd: ['Обработка персональных данных', 'Здесь появится согласие на обработку персональных данных.'],
-    rent: ['Условия аренды', 'Заявку подтверждает менеджер, платить нужно на месте. Размер залога и требования к водителю он назовёт при подтверждении.'],
+    rent: ['Условия аренды', 'Заявку подтверждает менеджер, платить нужно на месте. Залог — 10 000 ₽. Требования к водителю менеджер уточнит при подтверждении.'],
     faq: ['Вопросы и ответы', 'Как оставить заявку: выберите автомобиль, даты и опции, затем отправьте её. Когда платить: на месте, после подтверждения менеджером. Как работает рулетка: она открывается с определённого уровня клуба, попытка раз в неделю, ещё по одной после аренды и за друга. В день рождения крутить можно на любом уровне.']
   }
 };
@@ -175,8 +176,8 @@ VIEWS.home = async () => {
 };
 const pkgRows = () => CONFIG.packages.map(x => `<button class="li" data-a="go" data-v="pkg" data-id="${x.id}"><span class="gold-i">${I(x.icon, 28)}</span><span style="flex:1"><b>${x.t}</b><br><span class="hint">${x.d}</span></span>${I('chev')}</button>`).join('');
 const spinNote = sp => sp.bd ? 'В день рождения одна попытка за наш счёт' : !sp.ok ? `Откроется на уровне ${sp.min}` : sp.n > 0 ? 'Попыток в запасе: ' + sp.n : 'Новая попытка через <b data-spin>' + dur(sp.next - Date.now()) + '</b>';
-const offersHtml = o => o.length ? `<div class="hs">${o.map(x => `<div class="card glow"><span class="gold-i">${I('tag')}</span><h3 style="margin:8px 0">${x.t}</h3><p class="mut">${x.d}</p><p class="hint">До конца акции <b data-end="${x.end}">${dur(x.end - Date.now())}</b></p>
-  <button class="btn ${DB.active[x.id] ? '' : 'p'}" ${DB.active[x.id] ? 'disabled' : ''} data-a="offer" data-id="${x.id}">${DB.active[x.id] ? 'Активировано' : 'Активировать'}</button></div>`).join('')}</div>`
+const offersHtml = o => o.length ? `<section class="offers" aria-label="Акции для участников"><div class="hs" tabindex="0" aria-label="Карточки акций">${o.map(x => `<div class="card glow"><span class="gold-i">${I('tag')}</span><h3 style="margin:8px 0">${x.t}</h3><p class="mut">${x.d}</p><p class="hint">До конца акции <b data-end="${x.end}">${dur(x.end - Date.now())}</b></p>
+  <button class="btn ${DB.active[x.id] ? '' : 'p'}" ${DB.active[x.id] ? 'disabled' : ''} data-a="offer" data-id="${x.id}">${DB.active[x.id] ? 'Активировано' : 'Активировать'}</button></div>`).join('')}</div>${o.length > 1 ? '<div class="offer-nav"><button type="button" class="btn" data-a="offerPrev" aria-label="Предыдущая акция">←</button><span class="hint" data-offer-count aria-live="polite">1 / ' + o.length + '</span><button type="button" class="btn" data-a="offerNext" aria-label="Следующая акция">→</button></div>' : ''}</section>`
   : empty('tag', 'Акций пока нет', 'Когда появится что-то для вас, покажем здесь и напишем в Telegram.');
 const bars = () => requestAnimationFrame(() => document.querySelectorAll('.bar i').forEach(e => e.style.width = e.dataset.w + '%'));
 
@@ -184,8 +185,7 @@ VIEWS.club = async () => {
   const [p, h, o] = await Promise.all([API.getProfile(), API.getHistory(), API.getOffers()]);
   const C = 2 * Math.PI * 44, nx = p.nx;
   return { html: `<div class="hd">${logo()}${avatar(p)}</div><h1>Club</h1><p class="mut" style="margin-bottom:16px">Карта участника и ваш прогресс</p>
-  <div class="float"><div class="c3" id="c3"><div class="inner">${cardFace(p, 0)}<div class="face bk"><div class="qr" data-qr></div><div class="hint" style="color:#fff">Код сменится через <b id="qrt">60</b> с</div><div class="mut" style="font-size:12px">Предъявите код сотруднику Prime Drive</div><button class="btn" data-a="bright" style="min-height:32px;width:auto;padding:0 16px;margin:0">Показать крупно</button></div></div></div></div>
-  <p class="hint" style="text-align:center;margin:-8px 0 16px">Коснитесь карты, и она перевернётся с QR-кодом</p>
+  <div class="float"><div class="c3" id="c3"><div class="inner">${cardFace(p, 0)}</div></div></div>
   <div class="lvs">${CONFIG.levels.map((l, k) => `<div class="lv ${k > p.i ? 'lk' : ''} ${k === p.i ? 'cur' : ''}"><div class="f" style="font-size:13px">${l.id}</div><div class="num" style="font-size:18px">${l.disc}%</div>${k > p.i ? `<span style="position:absolute;right:8px;top:8px;color:var(--s)">${I('lock', 16)}</span>` : ''}</div>`).join('')}</div>
   <div class="card row" style="gap:16px"><svg width="104" height="104" viewBox="0 0 104 104"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E08A"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#8E6B14"/></linearGradient></defs><circle cx="52" cy="52" r="44" fill="none" stroke="#1c1c1c" stroke-width="8"/><circle id="ring" cx="52" cy="52" r="44" fill="none" stroke="url(#gg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 52 52)" style="transition:stroke-dashoffset 1.2s ease" data-off="${C * (1 - p.pct)}"/><text x="52" y="58" text-anchor="middle" fill="#fff" font-family="Russo One" font-size="20">${Math.round(p.pct * 100)}%</text></svg>
   <div><div class="mut">Сумма аренд</div><div class="num" style="font-size:22px">${fmt(p.rent)}</div><p class="hint">${nx ? `До уровня ${nx.id} ещё ${fmt(p.left)}, и скидка вырастет с ${p.lv.disc}% до ${nx.disc}%.` : 'Это высший уровень клуба.'}</p></div></div>
@@ -193,7 +193,7 @@ VIEWS.club = async () => {
   <h2>История прогресса</h2><div class="card">${h.map(x => `<div class="row sp" style="padding:8px 0"><div><div>${x.t}</div><div class="hint">${dt(x.d)}</div></div><b class="gold" style="text-align:right;font-size:12px">${x.v}</b></div>`).join('')}</div>
   <div class="g2"><button class="btn" data-a="go" data-v="rating">Рейтинг клуба</button><button class="btn" data-a="go" data-v="info" data-k="terms">Условия программы</button></div>
   <button class="btn" data-a="invite">Пригласить друга</button><h2>Акции для участников</h2>${offersHtml(o)}`,
-  after() { paintQR(); bindCard(); requestAnimationFrame(() => { const r = $('#ring'); r.style.strokeDashoffset = r.dataset.off; }); } };
+  after() { bindCard(); requestAnimationFrame(() => { const r = $('#ring'); r.style.strokeDashoffset = r.dataset.off; }); } };
 };
 const cardFace = (p, back) => `<div class="face"><div class="row sp"><div class="logo" style="font-size:14px"><b>PRIME</b> <i>DRIVE</i></div><div class="mono" style="width:32px;height:32px;font-size:16px">PD</div></div>
   <div class="f" style="font-size:28px;margin-top:24px;background:var(--gm);-webkit-background-clip:text;background-clip:text;color:transparent">${p.lv.id}</div><div style="margin-top:8px;font-weight:600">${p.name.toUpperCase()}</div><div class="hint" style="letter-spacing:.12em">${p.num}</div>
@@ -218,25 +218,25 @@ VIEWS.routes = async () => ({ html: `${bk()}<h1>Маршруты</h1><div style=
 const requestCard = c => `<button class="card request" data-a="go" data-v="car" data-id="${c.id}">
   <img src="${c.photos[0]}" alt="" loading="lazy">
   <div class="row sp"><h3>${c.name}</h3><span class="badge">${c.cls}</span></div>
-  <div class="row sp gold"><b>Цена по запросу</b>${I('arrow', 18)}</div></button>`;
+  <div class="row sp gold"><b>${c.price == null ? 'Цена по запросу' : fmt(c.price) + ' / сутки'}</b>${I('arrow', 18)}</div><p class="hint" style="margin-top:8px">Залог ${fmt(CONFIG.deposit)}</p></button>`;
 VIEWS.cars = async () => {
   const f = S.f, l = await API.getCars(f);
   return { html: `<div class="hd">${logo()}</div><h1>Аренда авто</h1><button class="li" data-a="go" data-v="packages"><span class="gold-i">${I('gift', 22)}</span><span style="flex:1">Пакеты услуг: свадьба, выходные, подарок</span>${I('chev')}</button>${CONFIG.cars.length > 1 ? `<div class="chips" style="margin-top:16px">${['', ...CONFIG.classes.filter(k => CONFIG.cars.some(c => c.cls === k))].map(c => `<button class="chip ${(f.cls || '') === c ? 'on' : ''}" data-a="flt" data-k="cls" data-v="${c}">${c || 'Все'}</button>`).join('')}</div>
   <div class="g2" style="margin-bottom:16px"><select data-a="sel" data-k="sort"><option value="">Сортировка</option><option value="asc" ${f.sort === 'asc' ? 'selected' : ''}>Цена по возрастанию</option><option value="desc" ${f.sort === 'desc' ? 'selected' : ''}>Цена по убыванию</option></select>
   <select data-a="sel" data-k="seats"><option value="">Любые места</option>${[2, 4, 5].map(n => `<option value="${n}" ${f.seats == n ? 'selected' : ''}>От ${n} мест</option>`).join('')}</select></div>
   ` : '<div style="height:16px"></div>'}
-  ${l.length ? l.map(c => c.price == null ? requestCard(c) : `<button class="card" data-a="go" data-v="car" data-id="${c.id}" style="width:100%;text-align:left;color:#fff;cursor:pointer">${carArt(1, c.photos.length || 10, c)}<div class="row sp" style="margin-top:8px"><h3>${c.name}</h3>${busyNow(c) ? '<span class="badge no">Занят</span>' : '<span class="badge">Доступен</span>'}</div><p class="hint">${c.cls} · ${c.hp} л.с. · 0–100 за ${c.acc} с · ${c.seats} мест</p>${c.tease ? `<p class="mut" style="margin:8px 0">${c.tease}</p>` : ''}<div class="row sp"><b class="gold">${fmt(c.price)} / сутки</b><span class="hint">Залог ${fmt(c.dep)}</span></div></button>`).join('') : empty('car', 'Под фильтры ничего не подошло', 'Ослабьте условия, и автомобили вернутся в список.')}` };
+  ${l.length ? l.map(c => (c.price == null || c.inquiryOnly) ? requestCard(c) : `<button class="card" data-a="go" data-v="car" data-id="${c.id}" style="width:100%;text-align:left;color:#fff;cursor:pointer">${carArt(1, c.photos.length || 10, c)}<div class="row sp" style="margin-top:8px"><h3>${c.name}</h3>${busyNow(c) ? '<span class="badge no">Занят</span>' : '<span class="badge">Доступен</span>'}</div><p class="hint">${c.cls} · ${c.hp} л.с. · 0–100 за ${c.acc} с · ${c.seats} мест</p>${c.tease ? `<p class="mut" style="margin:8px 0">${c.tease}</p>` : ''}<div class="row sp"><b class="gold">${fmt(c.price)} / сутки</b><span class="hint">Залог ${fmt(CONFIG.deposit)}</span></div></button>`).join('') : empty('car', 'Под фильтры ничего не подошло', 'Ослабьте условия, и автомобили вернутся в список.')}` };
 };
 const busyNow = c => c.busy.some(b => b[0] <= day(0) && day(0) <= b[1]);
 VIEWS.car = async id => {
   const c = CONFIG.cars.find(x => x.id == id);
-  if (c.price == null) return { html: `${bk()}<img class="car" src="${c.photos[0]}" alt="${c.name}">
+  if (c.price == null || c.inquiryOnly) return { html: `${bk()}<img class="car" src="${c.photos[0]}" alt="${c.name}">
     <h1 style="margin-top:16px;font-size:20px">${c.name}</h1><p class="mut">${c.cls}</p>
-    <div class="card" style="margin-top:16px"><h3 class="gold">Цена по запросу</h3>
+    <div class="card" style="margin-top:16px"><h3 class="gold">${c.price == null ? 'Цена по запросу' : fmt(c.price) + ' / сутки'}</h3><p class="hint" style="margin-top:12px">Залог ${fmt(CONFIG.deposit)}</p>
     <button class="btn p" data-a="mgr" data-id="${c.id}">${I('send')} Написать менеджеру</button></div>` };
   return { html: `${bk()}${c.frames && c.frames.length ? `<div class="card" id="v360" style="padding:0;overflow:hidden;touch-action:pan-y;user-select:none;cursor:grab"><div class="car"><img id="v3i" src="${c.frames[0]}" alt="" draggable="false" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"><span class="cnt">Обзор</span></div><p class="hint" style="padding:8px 16px">Двигайте фото пальцем, чтобы осмотреть машину</p></div>` : ''}
   ${c.frames?.length && c.photos.length ? `<div class="thumbs">${c.photos.map((src,i)=>`<button type="button" aria-pressed="${src===c.frames[0]}"><img src="${src}" alt="${c.name} ${i+1}/${c.photos.length}"></button>`).join('')}</div>` : `<div class="gal">${(c.photos.length ? c.photos : [1, 2, 3]).map((_, i, a) => carArt(i + 1, a.length, c)).join('')}</div>`}<h1 style="margin-top:16px;font-size:20px">${c.name}</h1><p class="mut">${c.cls}</p>
-  <div class="spec"><div><span class="hint">Мощность</span><b>${c.hp} л.с.</b></div><div><span class="hint">Разгон 0–100</span><b>${c.acc} с</b></div><div><span class="hint">Мест</span><b>${c.seats}</b></div><div><span class="hint">Привод</span><b>${c.drive}</b></div><div><span class="hint">Цена за сутки</span><b class="gold">${fmt(c.price)}</b></div><div><span class="hint">Залог</span><b>${fmt(c.dep)}</b></div></div>
+  <div class="spec"><div><span class="hint">Мощность</span><b>${c.hp} л.с.</b></div><div><span class="hint">Разгон 0–100</span><b>${c.acc} с</b></div><div><span class="hint">Мест</span><b>${c.seats}</b></div><div><span class="hint">Привод</span><b>${c.drive}</b></div><div><span class="hint">Цена за сутки</span><b class="gold">${fmt(c.price)}</b></div><div><span class="hint">Залог</span><b>${fmt(CONFIG.deposit)}</b></div></div>
   ${c.desc ? `<h2>Об автомобиле</h2><div class="card g8">${c.desc.map(t => `<p>${t}</p>`).join('')}</div>` : ''}
   <h2>Когда занята</h2><div class="card">${c.busy.length ? c.busy.map(b => `<div class="row">${I('cal', 18)} ${dt(b[0])} — ${dt(b[1])}</div>`).join('') : '<span class="mut">На ближайшие дни машина свободна</span>'}</div>
   <p class="hint">${CONFIG.texts.rent[1]}</p><button class="btn p" data-a="go" data-v="book" data-id="${c.id}">Оставить заявку</button>`, after() { view360(c); } };
@@ -273,7 +273,7 @@ VIEWS.profile = async () => {
   return { html: `<div class="hd">${logo()}</div><div class="row" style="gap:16px;margin-bottom:16px">${avatar(p).replace('class="av"', 'class="av" style="margin:0;width:64px;height:64px"')}<div><h1 style="font-size:20px">${p.name}</h1><span class="badge">${p.lv.id}</span><div class="hint">С нами с ${dt(p.since)}</div></div></div>
   <div class="card">${[['Номер карты', p.num], ['Telegram', p.user ? '@' + p.user : '—'], ['Сумма аренд', fmt(p.rent)], ['Скидка по карте', p.lv.disc + '%']].map(r => `<div class="row sp" style="padding:8px 0;border-bottom:1px solid #1c1c1c"><span class="mut">${r[0]}</span><b>${r[1]}</b></div>`).join('')}
   </div><div class="card"><h3 style="margin-bottom:16px">Ваша активность</h3><div class="row" style="text-align:center">${[[bks.length, 'заявок'], [prz.length, 'призов'], [sp.n, 'попыток рулетки']].map((x, k) => `<div style="flex:1;${k ? 'border-left:1px solid var(--line)' : ''}"><div class="num">${x[0]}</div><div class="hint">${x[1]}</div></div>`).join('')}</div>
-  <button class="btn" data-a="go" data-v="prizes">Мои призы</button><button class="btn" data-a="tab" data-v="club">Карта и QR-код в Club</button></div>
+  <button class="btn" data-a="go" data-v="prizes">Мои призы</button><button class="btn" data-a="tab" data-v="club">Карта участника в Club</button></div>
   <button class="li" data-a="go" data-v="bookings">${I('file')}<span style="flex:1">История аренд и заявок</span>${I('chev')}</button>
   <div class="card" style="margin-top:16px"><span class="gold-i">${I('gift', 28)}</span><h3 style="margin:8px 0">Приведите друга в клуб</h3><p class="mut">За каждого друга, который придёт по вашей ссылке, вы получите ещё одну попытку.</p>
   <div class="row sp card" style="margin:16px 0 0;padding:8px 16px;border-style:dashed"><code>${p.ref}</code><button data-a="copy" data-v="${p.ref}" style="background:none;border:0;color:var(--g)">${I('copy')}</button></div>
@@ -291,14 +291,45 @@ async function render() {
   const t = ++S.tok, cur = S.stack[S.stack.length - 1] || { n: S.tab };
   $('#app').innerHTML = '<div class="sk"></div><div class="sk"></div><div class="sk"></div>'; window.scrollTo(0, 0);
   const v = await VIEWS[cur.n](cur.a); if (t !== S.tok) return;
-  $('#app').innerHTML = `<div class="scr" data-screen="${cur.n}">${v.html}</div>`; if (v.after) v.after(); bars();
+  $('#app').innerHTML = `<div class="scr" data-screen="${cur.n}">${v.html}</div>`; if (v.after) v.after(); bars(); bindOffers();
   $('#nav').innerHTML = NAV.map(n => `<button class="${n[0] === S.tab ? 'on' : ''}" data-a="tab" data-v="${n[0]}">${I(n[2], 22)}${n[1]}</button>`).join('');
   try { S.stack.length ? tg.BackButton.show() : tg.BackButton.hide(); } catch (e) {}
 }
 const toast = m => { const e = document.createElement('div'); e.className = 'toast'; e.textContent = m; document.body.appendChild(e); setTimeout(() => e.remove(), 2200); };
 const modal = (h, st = '') => { const o = document.createElement('div'); o.className = 'ov'; o.innerHTML = `<div class="sheet" style="${st}">${h}</div>`; o.onclick = e => { if (e.target === o || e.target.closest('[data-close]')) o.remove(); }; document.body.appendChild(o); return o; };
 const share = (text, url) => { const u = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text); tg ? tg.openTelegramLink(u) : window.open(u, '_blank'); };
+function bindOffers() {
+  document.querySelectorAll('.offers').forEach(section => {
+    const track = section.querySelector('.hs'), cards = [...track.children];
+    let index = 0;
+    const update = () => {
+      const target = track.scrollLeft + parseFloat(getComputedStyle(track).paddingLeft);
+      index = cards.reduce((best, card, i) => Math.abs(card.offsetLeft - target) < Math.abs(cards[best].offsetLeft - target) ? i : best, 0);
+      section.dataset.index = index;
+      const count = section.querySelector('[data-offer-count]');
+      if (count) count.textContent = (index + 1) + ' / ' + cards.length;
+      const prev = section.querySelector('[data-a=offerPrev]'), next = section.querySelector('[data-a=offerNext]');
+      if (prev) prev.disabled = index === 0;
+      if (next) next.disabled = index === cards.length - 1;
+    };
+    track.addEventListener('scroll', update, {passive:true});
+    track.addEventListener('keydown', e => {
+      if (e.target !== track || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      moveOffer(track, e.key === 'ArrowRight' ? 1 : -1);
+    });
+    update();
+  });
+}
+function moveOffer(el, delta) {
+  const section = el.closest('.offers'), track = section.querySelector('.hs');
+  const index = Math.max(0, Math.min(track.children.length - 1, Number(section.dataset.index || 0) + delta));
+  track.scrollTo({left: track.children[index].offsetLeft - parseFloat(getComputedStyle(track).paddingLeft),
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+}
 const act = {
+  offerPrev(d, el) { moveOffer(el, -1); },
+  offerNext(d, el) { moveOffer(el, 1); },
   tab(d) { S.tab = d.v; S.stack = []; hap(); render(); },
   go(d) { S.stack.push({ n: d.v, a: d.id || d.k }); hap(); render(); },
   back() { S.stack.pop(); render(); },
@@ -311,7 +342,6 @@ const act = {
     const draft = car ? '?text=' + encodeURIComponent(`Здравствуйте! Подскажите стоимость и доступные даты аренды ${car.name}.`) : '';
     const u = 'https://t.me/' + CONFIG.manager + draft; tg ? tg.openTelegramLink(u) : window.open(u, '_blank'); },
   nt(d, el) { API.saveSettings({ notif: { [d.k]: el.checked } }); tick(); },
-  bright() { const q = modal('<div class="qr" data-qr style="margin:0 auto;width:fit-content"></div><p style="color:#000;margin-top:16px">Коснитесь экрана, чтобы закрыть</p>', 'background:#fff;border-radius:24px;max-width:320px'); q.style.placeContent = 'center'; paintQR(220); },
   async pkgSubmit(d) { const x = CONFIG.packages.find(k => k.id === d.id), n = $('#pn');
     if (n && !n.value.trim()) { $('#warn').textContent = 'Укажите имя получателя'; return; }
     await API.createPackageRequest({ pkg: x.id, tier: x.tiers[$('#tier').value].t, date: $('#pd') ? $('#pd').value : '', who: n ? n.value.trim() : '', note: $('#pc').value.trim(), total: S.total });
@@ -388,30 +418,18 @@ function view360(c) {
   box.onpointerup = box.onpointercancel = () => { x0 = null; box.style.cursor = 'grab'; };
 }
 
-/* ===== 8. КАРТА: наклон, переворот, QR ===== */
+/* ===== 8. КАРТА: наклон ===== */
 function bindCard() {
   const c = $('#c3'); if (!c) return; let touching = false;
   const set = (rx, ry) => c.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-  c.onclick = () => { c.classList.toggle('flip'); hap('light'); };
+
   c.addEventListener('pointermove', e => { touching = true; const r = c.getBoundingClientRect(); set(-((e.clientY - r.top) / r.height - .5) * 24, ((e.clientX - r.left) / r.width - .5) * 24); });
   ['pointerleave', 'pointerup', 'pointercancel'].forEach(n => c.addEventListener(n, () => { touching = false; set(0, 0); }));
   window.ondeviceorientation = e => { if (touching || e.gamma == null || !$('#c3')) return; set(Math.max(-12, Math.min(12, (e.beta - 45) / 4)), Math.max(-12, Math.min(12, e.gamma / 3))); };
 }
-function paintQR(sz = 144) { // динамический токен: меняется каждую минуту. Замените на токен с сервера
-  const txt = `PD|${U.id}|${Math.floor(Date.now() / 6e4)}`;
-  document.querySelectorAll('[data-qr]').forEach(el => {
-    const size = el.closest('.ov') ? 220 : sz; el.innerHTML = '';
-    if (window.QRCode) new QRCode(el, { text: txt, width: size, height: size, colorDark: '#000000', colorLight: '#ffffff' });
-    else { let h = 7; for (const ch of txt) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const N = 21, u = size / N; let s = `<svg width="${size}" height="${size}">`; // запасной вариант без библиотеки
-      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { h = (h * 1103515245 + 12345) >>> 0; const f = (i < 7 && j < 7) || (i < 7 && j > 13) || (i > 13 && j < 7); if (f || (h >> 16) & 1) s += `<rect x="${j * u}" y="${i * u}" width="${u}" height="${u}" fill="#000"/>`; } el.innerHTML = s + '</svg>'; }
-  });
-}
-let qm = Math.floor(Date.now() / 6e4);
-setInterval(() => { // общий секундный таймер: акции, попытки, QR
+setInterval(() => { // общий секундный таймер: акции, попытки
   const n = Date.now(); document.querySelectorAll('[data-end]').forEach(e => e.textContent = dur(+e.dataset.end - n));
   document.querySelectorAll('[data-spin]').forEach(e => e.textContent = dur(DB.nextSpin - n));
-  document.querySelectorAll('#qrt').forEach(e => e.textContent = 60 - new Date().getSeconds());
-  const m = Math.floor(n / 6e4); if (m !== qm) { qm = m; paintQR(); }
 }, 1000);
 
 render();
