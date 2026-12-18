@@ -1,0 +1,6 @@
+*.zip
+preview.png
+site-prices.*
+audit-checks.cjs
+IMPLEMENTATION.md
+server/

@@ -139,3 +139,11 @@ nav button.on svg{filter:none}
 .offer-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 20px}
 .offer-nav .btn{width:44px;min-height:44px;margin:0}
 .offer-nav .hint{font-variant-numeric:tabular-nums}
+
+/* Длинные имена и мобильные поля */
+.row>*,.g2>*,.spec>*{min-width:0}
+h1,h3,.face,.hint{overflow-wrap:anywhere}
+input,select{max-width:100%;min-width:0}
+[data-screen="book"] label{display:block;margin:12px 0 6px}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
