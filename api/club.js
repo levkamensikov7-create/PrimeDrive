@@ -18,12 +18,17 @@ function verifyInitData(value, token, now = Date.now()) {
   if (!Number.isSafeInteger(user?.id) || user.id <= 0 || user.is_bot) throw Error('AUTH');
   return user.id;
 }
-function storageReady() { return !!(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN); }
+function storageConfig() {
+  return {url:process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL,
+    token:process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN};
+}
+function storageReady() { const c=storageConfig(); return !!(c.url && c.token); }
 async function redis(command) {
   if (!storageReady()) throw Error('STORAGE');
-  const url = new URL(process.env.UPSTASH_REDIS_REST_URL);
+  const credentials=storageConfig();
+  const url = new URL(credentials.url);
   if (url.protocol !== 'https:' || !url.hostname.endsWith('.upstash.io')) throw Error('STORAGE');
-  const response = await fetch(url.origin,{method:'POST',headers:{'Authorization':'Bearer '+process.env.UPSTASH_REDIS_REST_TOKEN,'Content-Type':'application/json'},body:JSON.stringify(command),signal:AbortSignal.timeout(8000)});
+  const response = await fetch(url.origin,{method:'POST',headers:{'Authorization':'Bearer '+credentials.token,'Content-Type':'application/json'},body:JSON.stringify(command),signal:AbortSignal.timeout(8000)});
   if (!response.ok) throw Error('STORAGE');
   const data = await response.json();
   if (data.error) throw Error('STORAGE');
@@ -103,6 +108,26 @@ async function qualifyReferral(friendId) {
   return redis(['EVAL',qualificationScript,2,`pd:referrer:${friendId}`,`pd:crm:${friendId}`,String(friendId)]);
 }
 
+// Deployment check uses an isolated random namespace, never a customer's ledger.
+async function verifyStorage() {
+  if (!storageReady()) throw Error('Club storage is not configured');
+  const prefix='pd:health:'+randomUUID(), keys=[prefix+':ledger',prefix+':crm',prefix+':friends'];
+  const sample=JSON.stringify({prize:config.prizes[0],code:'',at:Date.now(),exp:Date.now()});
+  const run=async(action,id='health-request-0001')=>{
+    const data=JSON.parse(await redis(['EVAL',ledgerScript,3,...keys,action,id,JSON.stringify(config.levels),sample]));
+    await redis(['EXPIRE',keys[0],60]);
+    return data;
+  };
+  try {
+    if ((await run('status')).state.n!==1) throw Error('Initial club balance check failed');
+    const results=await Promise.all([run('spin'),run('spin')]);
+    if (!results.every(r=>r.result?.source==='level:BRONZE' && r.state.n===0)) throw Error('Club request retry check failed');
+    if ((await run('status')).state.n!==0) throw Error('Club balance persistence check failed');
+    if ((await run('spin','health-request-0002')).error!=='NO_ATTEMPTS') throw Error('Club repeat attempt check failed');
+    return true;
+  } finally { await redis(['DEL',...keys]); }
+}
+
 async function handler(req,res) {
   res.setHeader('Cache-Control','no-store');
   if (req.method !== 'POST') { res.setHeader('Allow','POST'); return res.status(405).end(); }
@@ -126,4 +151,5 @@ async function handler(req,res) {
 module.exports = handler;
 module.exports.recordReferral = recordReferral;
 module.exports.qualifyReferral = qualifyReferral;
+module.exports.verifyStorage = verifyStorage;
 module.exports.test = {verifyInitData,pickPrize,ledgerScript,referralScript,qualificationScript};
