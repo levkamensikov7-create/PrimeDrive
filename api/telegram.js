@@ -11,6 +11,10 @@ module.exports = async function handler(req, res) {
  if(!u||!Number.isSafeInteger(u.update_id))return res.status(400).end();
  const m=u.message;
  if(m?.chat?.type==='private'&&/^\/start(?:@PrimeDrivespb_bot)?(?:\s|$)/i.test(m.text||'')){
+ const referral=(m.text||'').match(/^\/start(?:@PrimeDrivespb_bot)?\s+ref_(\d+)\s*$/i);
+ if(referral&&m.from?.id===m.chat.id){
+   try{await require('./club.js').recordReferral(m.from.id,Number(referral[1]));}catch{/* Keep /start available during a storage outage. */}
+ }
  const r=await fetch('https://api.telegram.org/bot'+token+'/sendMessage',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({chat_id:m.chat.id,text:'Добро пожаловать в Prime Drive Club! Нажмите кнопку ниже, чтобы открыть приложение и выбрать автомобиль.',reply_markup:{inline_keyboard:[[{text:'Открыть приложение',web_app:{url:'https://primedrive2.vercel.app/'}}]]}}),signal:AbortSignal.timeout(8000)});
  const data=await r.json();if(!r.ok||!data.ok)throw Error('sendMessage failed');
  }
