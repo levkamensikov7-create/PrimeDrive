@@ -1,4 +1,9 @@
 import { createHmac } from 'node:crypto';
+if (process.env.VERCEL_ENV === 'production' && (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL)) {
+  const {default:club}=await import('./api/club.js');
+  await club.verifyStorage();
+  console.log('Club storage verified: saved balance, idempotent retry, no repeat level attempt.');
+}
 const token = process.env.BOT_TOKEN;
 if (process.env.VERCEL_ENV === 'production' && token) {
   const api = async (method, body = {}) => {
