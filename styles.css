@@ -149,3 +149,9 @@ input,select{max-width:100%;min-width:0}
 [data-screen="book"] label{display:block;margin:12px 0 6px}
 :focus-visible{outline:2px solid var(--g);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.levels-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.level-detail{padding:16px 12px;margin:0}
+.level-detail .f{font-size:15px;letter-spacing:.03em}
+.level-detail.current{border-color:var(--g);box-shadow:0 0 16px rgba(212,175,55,.15)}
+.level-detail .badge{display:inline-block;margin-top:10px}

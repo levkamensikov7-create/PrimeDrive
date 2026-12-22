@@ -4,3 +4,6 @@ site-prices.*
 audit-checks.cjs
 IMPLEMENTATION.md
 server/
+
+*-checks.cjs
+*.md
